@@ -1,8 +1,11 @@
+```dockerfile
+FROM tomcat:9.0-jdk17
 
-FROM nginx:latest
+RUN rm -rf /usr/local/tomcat/webapps/*
 
-COPY . /usr/share/nginx/html/
+COPY ./*.war /usr/local/tomcat/webapps/ROOT.war
 
-EXPOSE 80
+EXPOSE 8080
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["catalina.sh", "run"]
+```
